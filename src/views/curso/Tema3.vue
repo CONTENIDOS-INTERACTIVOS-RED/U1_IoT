@@ -492,6 +492,12 @@
             figure(data-aos="zoom-in")
               img(src='@/assets/curso/tema3/29.png', alt='')
 
+
+    .bg-full-width.border-top.actividad.bg-color-actividad
+      .p-4.p-md-5
+        #Actividad                
+          <Actividad :cuestionario="cuestionario"/>
+
     .bg-full-width.border-top.color-primario
       .p-4.p-md-5
         h2(data-aos="fade-left") MATERIAL COMPLEMENTARIO
@@ -545,8 +551,186 @@
 </template>
 
 <script>
+import Actividad from '@/components/actividad/Actividad.vue'
 export default {
   name: 'Tema3',
+  components: {
+    Actividad,
+  },
+  data() {
+    return {
+      cuestionario: {
+        tema: 'Fundamentos y Arquitectura de IoT',
+        titulo: 'Ponte a prueba',
+        introduccion:
+          'Demuestra lo que aprendiste en esta unidad y pon a prueba tus conocimientos.',
+        barajarPreguntas: true,
+        preguntas: [
+          {
+            id: 1,
+            texto:
+              '¿Qué componente de IoT se encarga de captar información del entorno físico?',
+            imagen: '',
+            barajarRespuestas: true,
+            opciones: [
+              {
+                id: 'a',
+                texto: 'Middleware',
+                esCorrecta: false,
+              },
+              {
+                id: 'b',
+                texto: 'Actuador',
+                esCorrecta: false,
+              },
+              {
+                id: 'c',
+                texto: 'Sensor',
+                esCorrecta: true,
+              },
+              {
+                id: 'd',
+                texto: 'Gateway',
+                esCorrecta: false,
+              },
+            ],
+            mensaje_correcto: '¡Muy bien! Ha acertado la respuesta.',
+            mensaje_incorrecto: 'Lo sentimos, su respuesta no es la correcta.',
+          },
+          {
+            id: 2,
+            texto:
+              '¿Cuál es la principal función del middleware en una arquitectura IoT?',
+            imagen: '',
+            barajarRespuestas: true,
+            opciones: [
+              {
+                id: 'a',
+                texto: 'Enviar correos automáticos',
+                esCorrecta: false,
+              },
+              {
+                id: 'b',
+                texto: 'Capturar imágenes',
+                esCorrecta: false,
+              },
+              {
+                id: 'c',
+                texto:
+                  'Facilitar la comunicación entre dispositivos y servicios',
+                esCorrecta: true,
+              },
+              {
+                id: 'd',
+                texto: 'Diseñar interfaces gráficas',
+                esCorrecta: false,
+              },
+            ],
+            mensaje_correcto: '¡Muy bien! Ha acertado la respuesta.',
+            mensaje_incorrecto: 'Lo sentimos, su respuesta no es la correcta.',
+          },
+          {
+            id: 3,
+            texto:
+              'Ordena las capas de una arquitectura IoT típica (de menor a mayor nivel):',
+            imagen: '',
+            barajarRespuestas: true,
+            opciones: [
+              {
+                id: 'a',
+                texto: 'Aplicación - Percepción - Red',
+                esCorrecta: false,
+              },
+              {
+                id: 'b',
+                texto: 'Percepción - Red - Aplicación',
+                esCorrecta: true,
+              },
+              {
+                id: 'c',
+                texto: 'Red - Aplicación - Percepción',
+                esCorrecta: false,
+              },
+              {
+                id: 'd',
+                texto: 'Aplicación - Red - Percepción',
+                esCorrecta: false,
+              },
+            ],
+            mensaje_correcto: '¡Muy bien! Ha acertado la respuesta.',
+            mensaje_incorrecto: 'Lo sentimos, su respuesta no es la correcta.',
+          },
+          {
+            id: 4,
+            texto:
+              '¿Cuál de los siguientes NO es un componente básico del IoT?',
+            imagen: '',
+            barajarRespuestas: true,
+            opciones: [
+              {
+                id: 'a',
+                texto: 'Sensores',
+                esCorrecta: false,
+              },
+              {
+                id: 'b',
+                texto: 'Actuadores',
+                esCorrecta: false,
+              },
+              {
+                id: 'c',
+                texto: 'Procesador de texto',
+                esCorrecta: true,
+              },
+              {
+                id: 'd',
+                texto: 'Plataforma en la nube',
+                esCorrecta: false,
+              },
+            ],
+            mensaje_correcto: '¡Muy bien! Ha acertado la respuesta.',
+            mensaje_incorrecto: 'Lo sentimos, su respuesta no es la correcta.',
+          },
+          {
+            id: 5,
+            texto:
+              '¿Qué problema resuelve principalmente el middleware en una red IoT?',
+            imagen: '',
+            barajarRespuestas: true,
+            opciones: [
+              {
+                id: 'a',
+                texto: 'Elimina sensores obsoletos',
+                esCorrecta: false,
+              },
+              {
+                id: 'b',
+                texto: 'Mejora la calidad de imagen',
+                esCorrecta: false,
+              },
+              {
+                id: 'c',
+                texto:
+                  'Gestiona la interoperabilidad de múltiples dispositivos',
+                esCorrecta: true,
+              },
+              {
+                id: 'd',
+                texto: 'Elimina virus',
+                esCorrecta: false,
+              },
+            ],
+            mensaje_correcto: '¡Muy bien! Ha acertado la respuesta.',
+            mensaje_incorrecto: 'Lo sentimos, su respuesta no es la correcta.',
+          },
+        ],
+        mensaje_final_aprobado:
+          '¡Felicidades! Has superado la prueba con éxito.',
+        mensaje_final_reprobado:
+          'Te recomendamos repasar nuevamente la unidad para reforzar los conceptos clave antes de volver a intentarlo.',
+      },
+    }
+  },
   mounted() {
     this.$nextTick(() => {
       this.$aosRefresh()
@@ -555,4 +739,7 @@ export default {
 }
 </script>
 
-<style lang="sass"></style>
+<style lang="sass">
+.bg-color-actividad
+  background-color: #EBF1F5
+</style>
